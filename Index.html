@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Calculator</h1>
+            <p>asn</p>
+        </div>
+
+        <div class="display">
+            <div id="result">0</div>
+        </div>
+
+        <div class="buttons">
+            <button class="clear" onclick="clearAll()">C</button>
+            <button class="clear" onclick="deleteLast()">⌫</button>
+            <button class="op" onclick="append('/')">÷</button>
+            <button class="op" onclick="append('*')">×</button>
+
+            <button onclick="append('7')">7</button>
+            <button onclick="append('8')">8</button>
+            <button onclick="append('9')">9</button>
+            <button class="op" onclick="append('-')">−</button>
+
+            <button onclick="append('4')">4</button>
+            <button onclick="append('5')">5</button>
+            <button onclick="append('6')">6</button>
+            <button class="op" onclick="append('+')">+</button>
+
+            <button onclick="append('1')">1</button>
+            <button onclick="append('2')">2</button>
+            <button onclick="append('3')">3</button>
+            <button class="eq" onclick="calculate()">=</button>
+
+            <button class="span-two" onclick="append('0')">0</button>
+            <button onclick="append('.')">.</button>
+            <button class="eq" onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let display = document.getElementById('result');
+        let expression = '';
+
+        function append(value) {
+            expression += value;
+            display.textContent = expression;
+        }
+
+        function clearAll() {
+            expression = '';
+            display.textContent = '0';
+        }
+
+        function deleteLast() {
+            expression = expression.slice(0, -1);
+            display.textContent = expression || '0';
+        }
+
+        function calculate() {
+            try {
+                let result = eval(expression);
+                display.textContent = result;
+                expression = String(result);
+            } catch {
+                display.textContent = 'خطا';
+                expression = '';
+            }
+        }
+    </script>
+
+</body>
+</html>
