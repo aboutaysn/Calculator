@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Quicksand", sans-serif;
+    background: #fff7fb;
+    color: #4b4453;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    max-width: 380px;
+    width: 100%;
+    margin: 2rem;
+    padding: 2rem;
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.header p {
+    color: #8b8392;
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+}
+
+.display {
+    background: #fff7fb;
+    border-radius: 18px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+    direction: ltr;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.display #result {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #4b4453;
+    word-break: break-all;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.7rem;
+}
+
+.buttons button {
+    font-family: inherit;
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: 1rem 0;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    color: #4b4453;
+}
+
+.buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+}
+
+.buttons button:active {
+    transform: scale(0.95);
+}
+
+.buttons .op {
+    background: #f8c8dc;
+}
+
+.buttons .op:hover {
+    background: #f3b6d1;
+}
+
+.buttons .eq {
+    background: #d8c7ff;
+}
+
+.buttons .eq:hover {
+    background: #c2a8ff;
+}
+
+.buttons .clear {
+    background: #ffd6e7;
+}
+
+.buttons .clear:hover {
+    background: #feb4d3;
+}
+
+.buttons .span-two {
+    grid-column: span 2;
+}
+
+@media (max-width: 450px) {
+    .container {
+        padding: 1.2rem;
+        margin: 1rem;
+    }
+
+    .buttons button {
+        font-size: 1.1rem;
+        padding: 0.8rem 0;
+    }
+
+    .display #result {
+        font-size: 2rem;
+    }
+}
